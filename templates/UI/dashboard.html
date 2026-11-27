@@ -254,7 +254,7 @@
                         </button>
                     </div>
 
-                    <textarea id="htmlField" name="htmlField" hidden></textarea>
+                    <textarea id="htmlField" name="htmlField"></textarea>
                     <fieldset class="fieldset">
                         <label class="label my-1">Upload a picture (optional)</label>
                         <input type="file" class="file-input" name="fileInput" />
@@ -322,15 +322,7 @@
     recoginition.interim = true;
     var msg = "";
     dictate = document.getElementById("Dictate");
-    dictate.onclick = () => {
-        recoginition.start();
-        console.log("locked n loaded");
-    };
-
-    recoginition.onresult = (event) => {
-        msg = event.results[0][0].transcript;
-        console.log(msg);
-    };
+    
     document.body.addEventListener("click", (event) => {
         const button = event.target.closest(".speakchild");
         if (!button) return;
@@ -341,7 +333,6 @@
         synth.speak(utterance);
     })
 
-    // Quill Stuff :fear:
     document.body.addEventListener('htmx:load', function () {
     const container = document.getElementById('editor-container');
     const hiddenInput = document.getElementById('htmlField');
@@ -366,6 +357,17 @@
       theme: 'snow',
       placeholder: 'Start typing....'
     });
+
+    dictate.onclick = () => {
+        recoginition.start();
+        console.log("locked n loaded");
+    };
+
+    recoginition.onresult = (event) => {
+        msg = event.results[0][0].transcript;
+        console.log(msg);
+        quill.insertText(quill.getLength()-1, (" " + msg));
+    };
 
     quill.on('text-change', () => {
       hiddenInput.value = quill.getSemanticHTML();
