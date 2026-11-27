@@ -42,7 +42,6 @@ def accountPage(request, UserId):
     user = User.objects.get(pk=UserId)
     allPosts = Post.objects.filter(poster=user)
     newest = allPosts.order_by("timestamp").count()
-    print(newest)
     nPosts = allPosts.count
     isUser = (user == request.user)
     allFollowers = user.profile.followers
@@ -57,7 +56,6 @@ def accountPage(request, UserId):
 def postMessage(request):
     if request.htmx and request.POST:
         message = request.POST.get("htmlField")
-        print(message)
         if len(message) > 4500:
             return HttpResponse('<p class="text-md text-error">Message too long! Please shorten it.</p>')
         try:
@@ -122,7 +120,7 @@ def accountValidate(request):
                 profile.save()
                 user.first_name = "verified"
                 user.save()
-                return HttpResponse("Your medical cert is still yet to be verified, but you can post now! (You need to reload first)")
+                return HttpResponse("Your medical cert. is still yet to be verified, but you can post now! (You need to reload first)")
             else:
                 return HttpResponse("Incorrect OTP!")
     return redirect("/")

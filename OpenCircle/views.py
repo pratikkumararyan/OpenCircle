@@ -162,6 +162,12 @@ def reset(request):
 def Logout(request):
     logout(request)
     return redirect("/")
+
+def suggestions(request):
+    if request.htmx:
+        return render(request, "landingPage/suggestions.html")
+
+
 # FLOW FOR THE ACCOUNT PROCEDURE:
 # 1. main landing page -> Get started
 # 2. Modal opens-> If signup, then goes to /signup/ and then to /otp/ for the email otp
