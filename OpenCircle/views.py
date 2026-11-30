@@ -164,10 +164,15 @@ def Logout(request):
     return redirect("/")
 
 def suggestions(request):
+    return render(request, "landingPage/base.html")
+
+def users(request):
     if request.htmx:
-        return render(request, "landingPage/suggestions.html")
+        return render(request, "landingPage/users.html")
 
-
+def posts(request):
+    if request.htmx:
+        return render(request, "landingPage/posts.html")
 # FLOW FOR THE ACCOUNT PROCEDURE:
 # 1. main landing page -> Get started
 # 2. Modal opens-> If signup, then goes to /signup/ and then to /otp/ for the email otp
