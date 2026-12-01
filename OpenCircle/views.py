@@ -164,7 +164,8 @@ def Logout(request):
     return redirect("/")
 
 def suggestions(request):
-    return render(request, "landingPage/base.html")
+    context = Suggestions.objects.all()
+    return render(request, "landingPage/base.html", {"suggestions": context})
 
 def users(request):
     if request.htmx:

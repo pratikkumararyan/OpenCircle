@@ -841,112 +841,130 @@
       </footer>
     </body>
     <script>
-        //Message from Developer : This code snippet has been copy-pasted from the AOS official documentation
+(() => {
+    if (window.__openCircleHomeScriptInitialized) {
+        if (typeof AOS !== "undefined") {
+            setTimeout(() => AOS.refreshHard(), 50);
+        }
+        return;
+    }
+    window.__openCircleHomeScriptInitialized = true;
+
+    function initAndRefreshAOS() {
+        if (typeof AOS === "undefined") return;
         AOS.init({
             duration: 1200,
-            once: false,
+            once: true,
             disable: false,
-            startEvent: 'DOMContentLoaded',
+            startEvent: "DOMContentLoaded",
             offset: 50,
         });
+        setTimeout(() => AOS.refreshHard(), 50);
+    }
 
-        //Message from Developer -> The following code snippet was handwritten by me [yes even idk how i somehow just was able to write js wth]
+    window.passwordToggle = function () {
+        const passInput = document.getElementById("passInput");
+        const passwordEmoji = document.getElementById("passwordEmoji");
+        if (!passInput || !passwordEmoji) return;
 
-        function passwordToggle() {
-            const passToggle = document.getElementById("passToggle");
-            const passInput = document.getElementById("passInput");
-            const passwordEmoji = document.getElementById("passwordEmoji");
+        if (passInput.type === "text") {
+            passInput.type = "password";
+            passwordEmoji.src = '{% static "eye-slash.svg" %}';
+        } else {
+            passInput.type = "text";
+            passwordEmoji.src = '{% static "eye.svg" %}';
+        }
+    };
 
-            if (passInput.type === "text") {
-                passInput.type = "password";
-                passwordEmoji.src = '{% static "eye-slash.svg" %}';
-            } else {
-                passInput.type = "text";
-                passwordEmoji.src = '{% static "eye.svg" %}';
-            }
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const isProgress = target.tagName.toLowerCase() === "progress";
+                const targetEl = isProgress
+                    ? target.closest("div")?.querySelector("[data-target]")
+                    : target;
+                const countTo = targetEl ? parseInt(targetEl.getAttribute("data-target"), 10) : NaN;
 
-        };
-
-        // Message from Developer -> These short code snippets have been AI-generated via Google AI due to my underproficiency in the language :p
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    const target = entry.target;
-                    const isProgress = target.tagName.toLowerCase() === 'progress';
-
-                    // For progress bars, get data-target from the sibling span's inner counter span
-                    const countTo = isProgress ?
-                        parseInt(target.closest('div').querySelector('[data-target]').getAttribute('data-target')) :
-                        parseInt(target.getAttribute('data-target'));
-
-                    if (isNaN(countTo)) {
-                        observer.unobserve(target);
-                        return;
-                    } // safety guard
-
-                    const duration = 1500; // Animation time in milliseconds
-                    const stepTime = 20; // Update frequency
-                    const increment = countTo / (duration / stepTime);
-                    let currentCount = 0;
-
-                    const timer = setInterval(() => {
-                        currentCount += increment;
-                        if (currentCount >= countTo) {
-                            if (isProgress) {
-                                target.value = countTo;
-                            } else {
-                                target.innerText = countTo.toLocaleString(); // Add commas
-                            }
-                            clearInterval(timer);
-                        } else {
-                            if (isProgress) {
-                                target.value = Math.floor(currentCount);
-                            } else {
-                                target.innerText = Math.floor(currentCount).toLocaleString();
-                            }
-                        }
-                    }, stepTime);
-
-                    // Stop observing once animation starts (if you only want it to run once)
-                    observer.unobserve(target);
+                if (isNaN(countTo)) {
+                    counterObserver.unobserve(target);
+                    return;
                 }
-            });
-        }, {
-            threshold: 0.5
-        }); // Triggers when 50% of the element is visible
 
-        // Initialize on all counter elements
-        document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+                const duration = 1500;
+                const stepTime = 20;
+                const increment = countTo / (duration / stepTime);
+                let currentCount = 0;
 
-        const scrollBtn = document.getElementById("scrollBtn");
+                const timer = setInterval(() => {
+                    currentCount += increment;
+                    if (currentCount >= countTo) {
+                        if (isProgress) {
+                            target.value = countTo;
+                        } else {
+                            target.innerText = countTo.toLocaleString();
+                        }
+                        clearInterval(timer);
+                    } else {
+                        if (isProgress) {
+                            target.value = Math.floor(currentCount);
+                        } else {
+                            target.innerText = Math.floor(currentCount).toLocaleString();
+                        }
+                    }
+                }, stepTime);
 
-        window.onscroll = function() {
-            // Check if user is at the bottom of the page
+                counterObserver.unobserve(target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll(".counter").forEach((el) => counterObserver.observe(el));
+
+    const scrollBtn = document.getElementById("scrollBtn");
+    if (scrollBtn) {
+        window.addEventListener("scroll", function () {
             const isAtBottom = (window.innerHeight + window.pageYOffset) >= document.body.offsetHeight - 2;
-
             if (isAtBottom) {
-                scrollBtn.innerHTML = "↑"; // Upward arrow
+                scrollBtn.innerHTML = "↑";
                 scrollBtn.setAttribute("data-direction", "top");
             } else {
-                scrollBtn.innerHTML = "↓"; // Downward arrow
+                scrollBtn.innerHTML = "↓";
                 scrollBtn.setAttribute("data-direction", "bottom");
             }
-        };
+        });
 
-        scrollBtn.onclick = function() {
+        scrollBtn.addEventListener("click", function () {
             const direction = scrollBtn.getAttribute("data-direction");
-
             if (direction === "top") {
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
+                window.scrollTo({ top: 0, behavior: "smooth" });
             } else {
-                window.scrollTo({
-                    top: document.body.scrollHeight,
-                    behavior: "smooth"
-                });
+                window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
             }
-        };
-    </script>
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAndRefreshAOS);
+    } else {
+        initAndRefreshAOS();
+    }
+
+    window.addEventListener("load", () => {
+        if (typeof AOS !== "undefined") AOS.refreshHard();
+    });
+
+    window.addEventListener("pageshow", () => {
+        if (typeof AOS !== "undefined") AOS.refreshHard();
+    });
+
+    document.body.addEventListener("htmx:historyRestore", () => {
+        if (typeof AOS !== "undefined") AOS.refreshHard();
+    });
+
+    document.body.addEventListener("htmx:afterSettle", () => {
+        if (typeof AOS !== "undefined") AOS.refresh();
+    });
+})();
+</script>
   </html>
