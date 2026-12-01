@@ -3,14 +3,13 @@ from ui.models import Suggestions, Profile, Post
 from email_validator import validate_email, EmailNotValidError
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.db.models import Count
 from django_htmx.http import HttpResponseClientRedirect
 from django.core.mail import send_mail
 import random
 import threading
 
 def index(request):
-    # if request.user.is_authenticated:
-    #     return redirect("/ui/")
     if request.htmx and request.POST:
         message = request.POST.get('message')
         rating = int(round((float(request.POST.get('rating'))/25)+1, 1))
@@ -165,15 +164,15 @@ def Logout(request):
 
 def suggestions(request):
     context = Suggestions.objects.all()
-    return render(request, "landingPage/base.html", {"suggestions": context})
+    return render(request, "landingPage/suggestions.html", {"suggestions": context})
 
 def users(request):
-    if request.htmx:
-        return render(request, "landingPage/users.html")
+    context = User.objects.all()
+    return render(request, "landingPage/users.html", {"users": context})
 
 def posts(request):
-    if request.htmx:
-        return render(request, "landingPage/posts.html")
+    context = (Post.objects.values("poster__username").annotate(post_count=Count("id")).filter(post_count__gt=0).order_by("-post_count"))
+    return render(request, "landingPage/posts.html", {"posts": context})
 # FLOW FOR THE ACCOUNT PROCEDURE:
 # 1. main landing page -> Get started
 # 2. Modal opens-> If signup, then goes to /signup/ and then to /otp/ for the email otp
