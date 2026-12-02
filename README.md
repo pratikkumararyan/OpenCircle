@@ -7,7 +7,7 @@
 
 *   **Medical Verification:** We use medical documents to manually authenticate our opencirclers.
 *   **Disability-First Design:** UI/UX is designed specifically for our targeted audience.
-*   **Secure:** Built on the robust Django framework to ensure user data and privacy are always protected. (cuz imagine getting ur medical documents leaked XD)
+*   **Secure:** Built on the robust Django framework to ensure user data and privacy are always safe.
 
 ---
 
@@ -22,7 +22,7 @@
 ### **Backend & Data**
 *   **Django** 
 *   **SQLite3** 
-*   **Python libraries (Threading, etc.)** 
+*   **Python libraries (Threading, django-anymail for Resend-based email forwarding, etc.)** 
 
 
 
@@ -32,7 +32,7 @@
 ##  Getting Started
 
 ### **Prerequisites (Can be installed via requirements.txt, read on for more :p)**
-*   Python 3.10 or higher (3.14 recommended)
+*   Python 3.14
 
 ### **Installation**
 1.  **Clone the repository:**
@@ -40,13 +40,13 @@
     git clone https://github.com/pratikkumararyan/opencircle.git
     cd OpenCircle
     ```
-2.  **Install dependencies:**
+2.  **Install dependencies, with <OSname> being Linux or Windows, whichever applies to your PC [eg reqsLinux.txt]:**
     ```bash
-    pip install -r requirements.txt
+    pip install -r reqs<OSname>.txt
     ```
-3.  **Install email_validator:**
+3.  **If you are on windows, then run:**
     ```bash
-    pip install email-validator
+    pip install email-validator django-anymail
     ```
 4.  **Run migrations:**
     ```bash

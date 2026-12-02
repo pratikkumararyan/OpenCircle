@@ -850,6 +850,7 @@
         if (typeof AOS !== "undefined") {
             setTimeout(() => AOS.refreshHard(), 50);
         }
+        setTimeout(fixDaCounters, 80);
         return;
     }
     window.__openCircleHomeScriptInitialized = true;
@@ -948,12 +949,46 @@
         });
     }
 
+    function fixDaCounters()
+    {
+      document.querySelectorAll(".counter, progress").forEach((el) => 
+      {
+        const isProgress=el.tagName.toLowerCase() === "progress";
+        const targetEl = isProgress ? el.closest("div")?.querySelector("[data-target]") || el.closest(".card")?.querySelector("[data-target]") : el;
+        const countTo = targetEl ? parseInt(targetEl.getAttribute("data-target"), 10) : NaN;
+        if (isNaN(countTo)) return;
+        if (isProgress) el.value=0; else el.innerText="0";
+        const duration=1500;
+        const stepTime= 20;
+        const increment =countTo / (duration/stepTime);
+        let currentCount = 0;
+        const timer = setInterval(() => {
+            currentCount += increment;
+            if (currentCount >= countTo) {
+                if (isProgress) el.value = countTo;
+                else el.innerText = countTo.toLocaleString();
+                clearInterval(timer);
+            } else {
+                const val = Math.floor(currentCount);
+                if (isProgress) el.value = val;
+                else el.innerText = val.toLocaleString();
+            }
+          }, stepTime);
+      });
+    }
+    window.addEventListener("pageshow", () => setTimeout(fixDaCounters, 80));
+    document.body.addEventListener("htmx:historyRestore", () => setTimeout(fixDaCounters, 80));
+    document.body.addEventListener("htmx:afterSettle", () => setTimeout(fixDaCounters, 80));
+    
+      
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initAndRefreshAOS);
     } else {
         initAndRefreshAOS();
     }
 
+    //Brute-forcing AOS cuz it keeps breaking on reload sob
     window.addEventListener("load", () => {
         if (typeof AOS !== "undefined") AOS.refreshHard();
     });
