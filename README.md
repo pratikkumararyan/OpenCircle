@@ -1,5 +1,6 @@
 **OpenCircle** is an open-source social media platform built with Django, specifically designed to provide a safe, secure, and inclusive environment for **specially-abled individuals**.
 
+[Check out the live site!](https://opencircleweb.pythonanywhere.com/)
 
 ---
 
@@ -40,23 +41,24 @@
     git clone https://github.com/pratikkumararyan/opencircle.git
     cd OpenCircle
     ```
-2.  **Install dependencies, with <OSname> being Linux or Windows, whichever applies to your PC [eg reqsLinux.txt]:**
+2.  **Install dependencies [FOR LINUX]:**
     ```bash
-    pip install -r reqs<OSname>.txt
+    pip install email-validator django-anymail -r reqsLinux.txt
     ```
-3.  **If you are on windows, then run:**
+3.  **Install dependencies [FOR WINDOWS]:**
     ```bash
-    pip install email-validator django-anymail
+    pip install email-validator django-anymail -r reqsWindows.txt
     ```
 4.  **Run migrations:**
     ```bash
     python manage.py migrate
+    # Optional: Create a superuser [ADMIN ACCOUNT] with python manage.py createsuperuser
     ```
 5.  **Start the server:**
     ```bash
     python manage.py runserver
     ```
-6. **Enjoy!**
+6. **Voila!**
 
 ---
 
