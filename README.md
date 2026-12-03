@@ -2,6 +2,14 @@
 
 [Check out the live site!](https://opencircleweb.pythonanywhere.com/)
 
+
+## Why and How I built this
+
+The main motivation to build this was the disrespect often shown to disabled people in mainstream social media apps like instagram, and also build my first ever full stack web app ever in the process. I built this using popular programming languages and a certain niche framework, refer to tech stack for details.
+
+<img width="720" height="1420" alt="Screenshot_20261203_201120" src="https://github.com/user-attachments/assets/2e5d66cd-8d85-4a51-a1f3-6ffc886d6879" />
+
+
 ---
 
 ##  Key Features
@@ -62,6 +70,13 @@
 6. **Voila!**
 
 ---
+
+## For Grandma reviewers
+
+* The site was built with three challenging demands in mind, more like constraints or restrictions or whatever you wanna call it:
+* It uses the web speech synthesis api for text to speech mechanism for messages for dyslexic people.
+* It leverages web speech recognition api for speech to text in the post text box.
+* It uses HTMX to implement client side routing, i.e place views in browsers memory using pushState on client side. It implements this feature for 3 of the links present on the landing page, i.e the total views, suggestions and users stats which on clicked make the web app behave as a SPA. This feature is also supported for whenever you wanna check somebody's account out without forcing full page refresh. 
 
 
 ---
