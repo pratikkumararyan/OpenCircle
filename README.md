@@ -34,6 +34,7 @@
 
 ### **Prerequisites (Can be installed via requirements.txt, read on for more :p)**
 *   Python 3.14
+*   Linux/Windows PC
 
 ### **Installation**
 1.  **Clone the repository:**
