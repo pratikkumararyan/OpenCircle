@@ -5,9 +5,10 @@
 
 ## Why and How I built this
 
-The main motivation to build this was the disrespect often shown to disabled people in mainstream social media apps like instagram, and also build my first ever full stack web app ever in the process. I built this using popular programming languages and a certain niche framework, refer to tech stack for details.
+The main motivation to build this was the disrespect often shown to disabled people in mainstream social media apps like instagram, and also build my first ever full stack web app ever in the process. I built this using popular programming languages and a certain niche framework, refer to tech stack for details. (On a side note, this site is mostly responsive asw, heres a couple of images)
 
 <img width="720" height="1420" alt="Screenshot_20261203_201120" src="https://github.com/user-attachments/assets/2e5d66cd-8d85-4a51-a1f3-6ffc886d6879" />
+<img width="1920" height="898" alt="image" src="https://github.com/user-attachments/assets/c47ff0bb-476e-410f-b1d6-362a8f281c95" />
 
 
 ---
