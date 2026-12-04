@@ -2,6 +2,8 @@
 
 [Check out the live site!](https://opencircleweb.pythonanywhere.com/)
 
+[Demo video](https://cdn.hackclub.com/01a240d2-0bfe-73a7-9885-60dc8ced3edb/AwesomeScreenshot-4_12_2026,4_50_56pm.mp4)
+
 
 ## Why and How I built this
 
@@ -78,7 +80,7 @@ The main motivation to build this was the disrespect often shown to disabled peo
 * It uses the web speech synthesis api for text to speech mechanism for messages for dyslexic people.
 * It leverages web speech recognition api for speech to text in the post text box.
 * It uses HTMX to implement client side routing, i.e place views in browsers memory using pushState on client side. It implements this feature for 3 of the links present on the landing page, i.e the total views, suggestions and users stats which on clicked make the web app behave as a SPA. This feature is also supported for whenever you wanna check somebody's account out without forcing full page refresh. 
-
+* As for the documents page, let me elaborate how that works. Your account is unverified upon creation, and a verification OTP is sent to your email. You can do everything except posting with such an account. When you open the documents page, if your status is unverified, then you can upload a medical certificate to prove your disability and the OTP. Once verified, you can post normally. Do note that we only take <50KB PNG images since "my cupboard is full, dear". Once you are verified, you can use that same menu to upload a new PFP, same file constraints apply. If this is all too much a hassle for you, just sign in with the demo guest account using the button, I have shown that in the video.
 
 ---
 
