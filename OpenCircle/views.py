@@ -102,8 +102,25 @@ def signup(request):
     return redirect("/")
 
 def otpEmail(otpNumber, emailId):
-    str = f"Open Circle password reset attempt at your account", f"Hi there, there was recently a password reset attempt at the OpenCircle account associated with this email-id <i>[{emailId}]</i>. The OTP for the reset is <b>{otpNumber}</b> if this was you, or you can safely ignore this mail if it wasn't."
-    send_mail(str, None, [emailId], html_message=str)
+    subject = "OpenCircle Password Reset OTP"
+    plain_message = (
+        f"Hi there, there was recently a password reset attempt at the OpenCircle "
+        f"account associated with this email-id [{emailId}]. "
+        f"Your OTP for the reset is {otpNumber}."
+    )
+    html_message = (
+        f"Hi there, there was recently a password reset attempt at the OpenCircle "
+        f"account associated with this email-id <i>[{emailId}]</i>. "
+        f"The OTP for the reset is <b>{otpNumber}</b> if this was you, or you can "
+        f"safely ignore this mail if it wasn't."
+    )
+    send_mail(
+        subject,
+        plain_message,
+        None,
+        [emailId],
+        html_message=html_message,
+    )
 
 def forgot(request):
     if request.htmx:
@@ -115,7 +132,7 @@ def forgot(request):
                 otpNumber = random.randint(1000, 9999)
                 request.session['reset_otp'] = otpNumber
                 request.session['reset_email'] = email
-
+                print(email)
                 email_thread = threading.Thread(
                                     target=otpEmail,
                                     args=(otpNumber, email)
